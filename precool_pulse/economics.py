@@ -52,7 +52,8 @@ RANGES = {
     "fan_kw": (2.0, 4.0, 7.5),                    # tunnel fan electrical power
     "batch_h": (3.0, 4.0, 6.0),
     "other_heat_share": (0.10, 0.20, 0.30),       # cartons, pallets, room gains, as a share of field heat
-    "batches_per_year": (360.0, 540.0, 540.0),    # Phase 1: 3 a day for 180 days
+    "batches_per_year": (300.0, 360.0, 540.0),    # World Bank and BEE sample grape packhouse: 3 batches a day, 120 days.
+                                                  # low: 10 hours a day at 4 hours each; high: 180 days (Phase 1), with other crops
     "tariff_rs_per_kwh": (6.0, 8.0, 10.0),
     "fault_share_of_batches": (0.05, 0.15, 0.30), # how often a fixable airflow fault occurs: NO DATA
     "found_and_fixed_share": (0.30, 0.55, 0.80),  # detector unvalidated, operator response unknown
@@ -128,3 +129,41 @@ def produce_value_breakeven(price_rs_per_kg=40.0):
     return {"tonnes_per_year": tonnes, "price_rs_per_kg_assumed": price_rs_per_kg,
             "value_of_0.1_percent_rs": round(tonnes * 1000 * 0.001 * price_rs_per_kg),
             "loss_cut_needed_to_repay_kit_percent": round(p["kit_cost_rs"] / (tonnes * 1000 * price_rs_per_kg) * 100, 4)}
+
+
+def blocked_zone_exposure(price_rs_per_kg=40.0, zones=8):
+    """How much fruit passes through a blocked zone in a year, and how little of it has to be saved to repay a kit.
+    The share of batches with a fault and the price are ASSUMPTIONS; a pilot has to measure both."""
+    p = _case("base")
+    batches = p["batches_per_year"] * p["fault_share_of_batches"]
+    exposed = batches * p["load_kg"] / zones / 1000
+    needed = p["kit_cost_rs"] / price_rs_per_kg / 1000
+    return {"batches_with_a_blocked_zone": batches, "tonnes_through_a_blocked_zone": exposed,
+            "tonnes_to_save_to_repay_kit": needed, "share_of_that_fruit_percent": needed / exposed * 100,
+            "faults_times_loss_needed_percent": needed / (p["batches_per_year"] * p["load_kg"] / zones / 1000) * 100}
+
+
+def energy_of_waiting(minutes):
+    """kWh used by the fan, and by the compressor to remove the fan's heat, while a slow zone finishes."""
+    p = _case("base")
+    return minutes / 60 * p["fan_kw"] * (1 + 1 / p["cop"])
+
+
+DRIVE_RS_BEFORE_TAX = 46731.40   # Easy Altivar 610, 5.5 kW (ATV610U55N4), eshop.se.com/in, read 31 December 2026
+GST = 0.18
+
+
+def slower_fan_year(fan_energy_share=None):
+    """Yearly saving if an optional drive slows the fan to 80% once the light shows PASS.
+    fan_energy_share comes from response.slower_fan(). Fitting and drive losses are not included."""
+    if fan_energy_share is None:
+        from .response import slower_fan
+        fan_energy_share = slower_fan()["fan_energy_share"]
+    p = _case("base")
+    batch = batch_energy(p)
+    per_batch = batch["fan_kwh"] * (1 - fan_energy_share) * (1 + 1 / p["cop"])
+    kwh = per_batch * p["batches_per_year"]
+    rupees = kwh * p["tariff_rs_per_kwh"]
+    drive = DRIVE_RS_BEFORE_TAX * (1 + GST)
+    return {"kwh_per_batch": per_batch, "share_of_batch": per_batch / batch["batch_kwh"], "kwh_per_year": kwh, "rupees_per_year": rupees,
+            "t_co2_per_year": kwh * GRID_KG_PER_KWH / 1000, "drive_cost_rs": drive, "drive_payback_years": drive / rupees}

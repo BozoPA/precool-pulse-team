@@ -37,7 +37,8 @@ def test_cli_all_writes_every_output(tmp_path):
     assert main(["all", "--out", str(tmp_path), "--runs", "5"]) == 0
     for name in ("scenario_summary.csv", "noise_study.csv", "pulp_probe_study.csv", "benchmark_lab_fac.csv",
                  "benchmark_sensitivity.csv", "economics_consistency.json", "economics_montecarlo.csv",
-                 "economics_sensitivity.csv", "economics_assumptions.csv", "economics_base_case.json"):
+                 "economics_sensitivity.csv", "one_sensor_study.csv", "test_situations.csv", "slower_air_study.csv",
+                 "slower_fan.csv", "economics_assumptions.csv", "economics_base_case.json"):
         assert (tmp_path / name).stat().st_size > 0
 
 
@@ -67,4 +68,4 @@ def test_sensitivity_is_sorted_and_produce_value_breakeven():
     swings = [r["swing_rupees"] for r in economics.sensitivity()]
     assert swings == sorted(swings, reverse=True)
     v = economics.produce_value_breakeven()
-    assert v["tonnes_per_year"] == 3240 and v["value_of_0.1_percent_rs"] == 129600
+    assert v["tonnes_per_year"] == 2160 and v["value_of_0.1_percent_rs"] == 86400

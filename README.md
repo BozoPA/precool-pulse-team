@@ -1,36 +1,36 @@
-# PreCool Pulse: is the cold air actually cooling the produce?
+# PreCool Pulse
 
-Phase 2 prototype for the Yuva Yodha Energy Tech Hackathon 2026 (Challenge 01, Sustainable Agriculture).
+PreCool Pulse tells a packhouse operator which part of a fruit load is not getting cold, five minutes after the pre-cooler fan starts.
+
+Prototype for the Yuva Yodha Energy Tech Hackathon 2026, Challenge 01 (Sustainable Agriculture).
 Team: Parth Agrawal (team lead), Harshit Jain, Gorima Ghosh, Nilesh Sharma. IMI New Delhi.
 
-> **SIMULATED / ILLUSTRATIVE — NOT FIELD-VALIDATED.** This repository is working *software*: a physics
-> simulation of a proposed sensor rail for forced-air precoolers. The rail has not been built. No value
-> here was measured by our team. Nothing in this repository proves the rail works in a packhouse.
+> **All results here are simulated.** The sensor rail has not been built, and we have not measured anything in a packhouse.
 
-## The idea being tested
-A clip-on rail at the return-air face of a precooling load would read air temperature and air speed in
-eight zones. Phase 1 proposed that these readings show which parts of the load the cold air is really
-cooling. Before building hardware we wrote this simulation to find out when that is true and when it is not.
+## Try it
+* Live dashboard: https://bozopa.github.io/precool-pulse-team/ (phone or laptop, nothing to install). Pick a problem, see what the light says, then press Clear it at minute 10.
+* On your own computer: `streamlit run app.py`. All 13 test situations, every input can be changed, results download as CSV or JSON.
 
-## What the software does
-* Models the fan, the air paths (through the cartons, around the produce, through tarp gaps) and the
-  cooling of the produce. Mass and energy are conserved.
-* Models what the proposed sensors would read, including mixing between zones, noise, drift and dead sensors.
-* Applies the detection logic (PASS / CHECK ZONE / BATCH LOW) and three simpler detectors.
-* Checks every alarm against the simulated produce temperatures, not against the fault that was set.
-* Compares the cooling model, with nothing fitted, to published measurements of oranges.
-* Re-computes the energy case with stated assumptions and their uncertainty.
+## The idea
+A clip-on rail on the side where the air comes out reads air temperature and air speed in eight zones. One more sensor reads the supply air. For each zone we compare two things with the median of the eight: how fast the air moves, and how much heat it picked up. If either one is more than 20% low, the light turns red and shows the zone number.
 
-## What we found (all simulated)
-* The signal finds restricted vents and air that bypasses produce inside a carton.
-* It can be fooled: a tarp gap starves every zone equally; mixed return air blames a neighbour; warm produce
-  can hide a faulty zone. See the "When the signal fails" tab and `docs/VALIDATION_STATUS.md`.
-* One pulp temperature per zone at loading removes the largest blind spot.
-* The air-speed sensor is the first hardware risk: its published accuracy is close to the air speeds involved.
-* Energy savings alone would not pay for the kit; see `docs/ECONOMICS.md`.
+## What we found
+* India's packhouse design guidelines (BEE, UNEP and AEEE, September 2026) tell operators to watch the supply air and one return-air temperature for the whole load. In our simulation a blocked zone moves that reading by 0.1 °C. When the batch is stopped, the fruit in that zone is still at 11.0 °C.
+* The eight-zone rail names the blocked zone within five minutes. Cleared at minute 10, that zone finishes 5 minutes late. Left alone, it finishes 132 minutes late.
+* It can be fooled. In 13 test situations it is right 7 times, partly right 3 times and wrong 3 times. With one fruit temperature per zone at loading it is right 9 times, partly right 3 times and wrong once. The full list is in `sample_outputs/test_situations.csv`.
+* The air-speed sensor is the first thing to prove in hardware. With the accuracy published for this type, eight separate sensors would give false alarms on 90 to 99% of healthy batches. One sensor moved past all eight zones brings that down to 3 to 12% in our simulation, so that is our fallback.
+* Fixing blocked zones saves little power, so the kit has to pay back through fruit. Slowing the fan once the light shows PASS saves much more: about 8 kWh a batch in our simulation, with an added drive. See `docs/ECONOMICS.md`.
+
+Full list of what works, what fails and what is still open: `docs/VALIDATION_STATUS.md`.
+
+## What changed since Round 1
+* Round 1 multiplied the two readings into one score. A large tarp gap gave the same score in every zone, so the light now checks air speed and heat pickup separately.
+* We added one fruit temperature per zone at loading. Without it, warmer fruit can hide a badly cooled zone.
+* Our Round 1 power saving (up to 1,350 to 4,050 kWh a year) assumed the whole cooler stops early. That was too high. `docs/ECONOMICS.md` has the figures that replace it.
+* The test rig planned for November is not built yet. All results are still simulated.
 
 ## Run it
-Python 3.11 or newer. Tested with Python 3.13 on Linux. Not yet tested on Windows or macOS.
+Python 3.11 or newer. Tested with Python 3.13 on Linux.
 ```
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt          # Windows: .venv\Scripts\pip install -r requirements.txt
@@ -38,29 +38,24 @@ python -m venv .venv
 .venv/bin/python -m precool_pulse list
 .venv/bin/python -m precool_pulse run blockage --seed 1 --out outputs
 .venv/bin/python -m precool_pulse all --out outputs
+.venv/bin/python -m precool_pulse.response          # one return-air reading, and what an early fix changes
 .venv/bin/streamlit run app.py                      # dashboard at http://localhost:8501
 ```
-An ordinary laptop is enough. No internet, account or API key is needed after installation.
+After installation it runs offline, with no account or API key.
 
-## Layout
+## What is where
 | Path | Contents |
 |---|---|
-| `precool_pulse/` | `physics.py`, `sensing.py`, `detect.py`, `scenarios.py`, `study.py`, `economics.py`, `benchmark.py`, `cli.py` |
-| `app.py` | Dashboard. Every status is recomputed from the inputs on screen |
-| `tests/` | Automated tests: conservation, an exact solution, scenarios, failure cases, benchmark, dashboard |
-| `benchmark_data/` | Published measurements by others (CC BY 4.0) and the data manifest |
-| `sample_outputs/` | Results of one full run, for comparison with yours |
-| `docs/` | Architecture diagram, validation status, economics note, screenshots |
-
-## How far the evidence goes
-| Level | Question | Status |
-|---|---|---|
-| A | Does the code agree with itself? | Done: automated tests |
-| B | Does the model conserve mass and energy? | Done |
-| C | Does it match an independent published experiment? | Partial: produce cooling only, one dataset |
-| D | Does the sensor rail detect real faults? | Not available: needs a physical rig |
+| `precool_pulse/` | the model: `physics.py`, `sensing.py`, `detect.py`, `scenarios.py`, `response.py`, `study.py`, `economics.py`, `benchmark.py`, `cli.py` |
+| `web/` | the live page: the same `app.py`, packed to run in a browser |
+| `web/` | live dashboard: the same model in JavaScript. `python web/build.py` packs it into `web/index.html`, and `tests/test_web_model.py` checks it against the Python model |
+| `app.py` | the same dashboard in Streamlit, for your own computer |
+| `tests/` | automatic tests |
+| `benchmark_data/` | published lab measurements by others (CC BY 4.0) |
+| `sample_outputs/` | results of one full run, to compare with yours |
+| `docs/` | architecture, what works and what does not, economics, screenshots |
 
 ## Licence and credit
-Our code: MIT (see `LICENSE`). The benchmark dataset is not ours: see `THIRD_PARTY.md`.
+Our code is under the MIT licence (`LICENSE`). The lab data is not ours: see `THIRD_PARTY.md`.
 
-**Project ownership and development:** The PreCool Pulse concept and project direction belong to the four-member IMI New Delhi team. AI-assisted tools supported software implementation and documentation. The team remains responsible for reviewing the code, checking the evidence, and accurately presenting its limitations.
+The idea and the direction of the project are the team's. AI tools helped with the code, the writing and the slides. The team is responsible for all of it.

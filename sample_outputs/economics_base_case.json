@@ -7,16 +7,32 @@
     "batch_kwh": 96.4,
     "kwh_per_tonne": 16.07,
     "average_power_kw": 24.1,
-    "kwh_per_year": 228.69,
-    "rupees_per_year": 1829.52,
-    "t_co2_per_year": 0.1544,
+    "kwh_per_year": 152.46,
+    "rupees_per_year": 1219.68,
+    "t_co2_per_year": 0.1029,
     "share_of_annual_electricity": 0.0044,
-    "payback_years_energy_only": 27.3296
+    "payback_years_energy_only": 40.9944
   },
   "produce_value": {
-    "tonnes_per_year": 3240.0,
+    "tonnes_per_year": 2160.0,
     "price_rs_per_kg_assumed": 40.0,
-    "value_of_0.1_percent_rs": 129600,
-    "loss_cut_needed_to_repay_kit_percent": 0.0386
+    "value_of_0.1_percent_rs": 86400,
+    "loss_cut_needed_to_repay_kit_percent": 0.0579
+  },
+  "blocked_zone": {
+    "batches_with_a_blocked_zone": 54.0,
+    "tonnes_through_a_blocked_zone": 40.5,
+    "tonnes_to_save_to_repay_kit": 1.25,
+    "share_of_that_fruit_percent": 3.0864197530864197,
+    "faults_times_loss_needed_percent": 0.4629629629629629
+  },
+  "slower_fan": {
+    "kwh_per_batch": 8.3104,
+    "share_of_batch": 0.08620746887966806,
+    "kwh_per_year": 2991.7439999999997,
+    "rupees_per_year": 23933.951999999997,
+    "t_co2_per_year": 2.0194272,
+    "drive_cost_rs": 55143.051999999996,
+    "drive_payback_years": 2.3039676857378173
   }
 }

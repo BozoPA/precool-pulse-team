@@ -2,6 +2,7 @@
 
 MODEL-GENERATED. The rail is NOT physically built; these are hypothetical sensor readings.
 Each zone has one air-temperature sensor and one air-speed sensor; one extra sensor reads supply air.
+The fallback design (one_speed_sensor=True) keeps the temperature sensors and moves one speed sensor past all zones.
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ class SensorConfig:
     v_gain: object = 1.0        # fixed calibration gain of each speed sensor
     v_gain_sigma: float = 0.0   # spread of unknown calibration gain errors, drawn once per run
     v_bias_sigma: float = 0.0   # m/s, spread of unknown fixed speed offsets, drawn once per run
+    one_speed_sensor: bool = False  # True = a single speed sensor visits every zone in turn (see observe)
     lag_s: float = 10.0         # s, first-order response time of the temperature sensors
     failed_zones: tuple = ()    # zones whose sensors return nothing
     max_time: float = 600.0     # s of readings to generate (the detector only uses the opening minutes)
@@ -66,14 +68,22 @@ def observe(res: Result, sens: SensorConfig) -> Observation:
 
     rng = np.random.default_rng(sens.seed)
     gain = per_zone(sens.v_gain, n, "v_gain") * (1 + sens.v_gain_sigma * rng.standard_normal(n))
-    bias = sens.v_bias_sigma * rng.standard_normal(n)
+    if sens.one_speed_sensor:
+        # One sensor moved past all n zones: its unknown gain and offset are the same everywhere, and each zone
+        # is read for 1/n of the time, so the random noise of a zone's average is sqrt(n) times larger.
+        gain = per_zone(sens.v_gain, n, "v_gain") * (1 + sens.v_gain_sigma * rng.standard_normal())
+        bias = np.full(n, sens.v_bias_sigma * rng.standard_normal())
+        sigma_v = sens.sigma_v * np.sqrt(n)
+    else:
+        bias = sens.v_bias_sigma * rng.standard_normal(n)
+        sigma_v = sens.sigma_v
     alpha = 1.0 if sens.lag_s == 0 else 1 - np.exp(-cfg.dt / sens.lag_s)
     lagged = np.empty_like(t_true)
     state = np.full(n, cfg.t_supply)        # sensors start cold-soaked at supply temperature
     for i in range(len(t)):
         state = state + alpha * (t_true[i] - state)
         lagged[i] = state
-    v = v_true * gain + bias + sens.sigma_v * rng.standard_normal(t_true.shape)
+    v = v_true * gain + bias + sigma_v * rng.standard_normal(t_true.shape)
     t_return = lagged + sens.sigma_t * rng.standard_normal(t_true.shape)
     t_supply = cfg.t_supply + sens.sigma_t * rng.standard_normal(len(t))
     for z in sens.failed_zones:

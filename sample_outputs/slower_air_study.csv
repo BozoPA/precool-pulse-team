@@ -1,0 +1,6 @@
+# SIMULATED / ILLUSTRATIVE - NOT FIELD-VALIDATED
+healthy_air_speed_m_s,healthy_h,blocked_zone_h,times_slower,minutes_late_never_fixed,minutes_late_fixed_at_10,warmest_zone_at_stop_C
+0.4,1.9,4.1,2.15,132,5,11.0
+0.27,2.5,5.6,2.25,186,6,11.4
+0.2,3.1,7.1,2.31,242,6,11.6
+0.14,4.0,9.6,2.38,333,6,11.8

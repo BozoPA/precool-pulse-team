@@ -7,7 +7,8 @@ from pathlib import Path
 
 from . import LABEL, benchmark, economics
 from .scenarios import SCENARIOS, run
-from .study import noise_study, pulp_probe_study
+from .response import slower_fan
+from .study import noise_study, one_sensor_study, pulp_probe_study, situation_table, slower_air_study
 
 
 def _write_csv(path, rows, label=LABEL):
@@ -79,6 +80,10 @@ def main(argv=None):
         _write_csv(out / "scenario_summary.csv", rows)
         _write_csv(out / "noise_study.csv", noise_study(runs=args.runs))
         _write_csv(out / "pulp_probe_study.csv", pulp_probe_study(runs=args.runs))
+        _write_csv(out / "one_sensor_study.csv", one_sensor_study(runs=args.runs))
+        _write_csv(out / "test_situations.csv", situation_table())
+        _write_csv(out / "slower_air_study.csv", slower_air_study())
+        _write_csv(out / "slower_fan.csv", [slower_fan(speed) for speed in (0.9, 0.8, 0.7)])
         _write_csv(out / "benchmark_lab_fac.csv", benchmark.compare("measured_final") + benchmark.compare("setpoint"),
                    label="Model columns are MODEL-GENERATED; measured columns are PUBLISHED MEASURED "
                          "(Sadie et al. 2025, doi:10.5281/zenodo.15726691, CC BY 4.0)")
@@ -92,7 +97,8 @@ def main(argv=None):
         _write_csv(out / "economics_assumptions.csv", [{"input": k, "low": v[0], "base": v[1], "high": v[2]}
                                                        for k, v in economics.RANGES.items()], label="SCENARIO ASSUMPTIONS")
         (out / "economics_base_case.json").write_text(json.dumps(
-            {"label": assumed, "base_case": economics.base_case(), "produce_value": economics.produce_value_breakeven()}, indent=2))
+            {"label": assumed, "base_case": economics.base_case(), "produce_value": economics.produce_value_breakeven(),
+             "blocked_zone": economics.blocked_zone_exposure(), "slower_fan": economics.slower_fan_year()}, indent=2))
         for row in rows:
             print(f"{row['scenario']:18s} {row['status']:10s} signature:{row['flagged_by_signature']:6s} "
                   f"with pulp probe:{row['flagged_with_pulp_probe']:6s} truly slow:{row['truly_slow_zones']}")

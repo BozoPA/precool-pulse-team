@@ -1,51 +1,60 @@
-# Economics rework — 11 Nov 2026
+# Costs and savings
 
-Every figure here is MODEL-GENERATED from SCENARIO ASSUMPTIONS (`deliverables/prototype/precool_pulse/economics.py`,
-`RANGES`). Nothing was metered. The only verified published input is the grid factor: 0.675 t CO2/MWh, CEA CO2
-Baseline Database Version 22.0, FY 2025-26.
+Everything here is worked out from stated assumptions in `precool_pulse/economics.py`. Nothing was metered. The grid factor (0.675 kg CO2 per kWh) is from the CEA CO2 Baseline Database, version 22.0.
 
-## 1. What was wrong in Phase 1 slide 9
-* The arithmetic is right, but the baseline contradicts itself. A 6-tonne batch cooled by 25 K holds 154 kWh of
-  field heat, which needs about 62 kWh of electricity at COP 2.5. The slide's whole batch uses 60 kWh.
-* The headline (1,350 to 4,050 kWh a year) assumes all 15 kW stop when a batch ends early. The slide itself
-  calls that an upper bound. The field heat has to be removed whatever the batch length.
-
-## 2. Corrected batch energy (base assumptions)
-| Part | kWh per batch |
+## Power for one 6-tonne batch
+| Part | kWh |
 |---|---|
-| Field heat to remove (thermal) | 154.2 |
-| Fan electricity, 4 kW for 4 h | 16.0 |
-| Compressor electricity at COP 2.5 (field heat + 20% other gains + fan heat) | 80.4 |
-| **Total electricity** | **96.4** (16 kWh per tonne, 24 kW average) |
-Across the assumption ranges: 74 to 113 kWh per batch (10th to 90th percentile).
+| Heat to take out of the fruit (6,000 kg, 25 °C, 3.7 kJ per kg per °C) | 154.2 of heat |
+| Fan, 4 kW for 4 hours | 16.0 |
+| Compressor at COP 2.5, for the fruit heat, 20% other gains and the fan's own heat | 80.4 |
+| **Total power** | **96.4** |
 
-## 3. What ending a batch earlier can save
-Only the fan's electricity and the fan's own heat are avoidable. Expected saving per year =
-batches x share of batches with a fixable fault x share found and fixed x minutes lost per fault x fan power x (1 + 1/COP).
+Across our ranges the total is 74 to 113 kWh (10th to 90th percentile).
 
-| Output | 10th percentile | Median | 90th percentile |
+## Power saved in a year
+The heat in the fruit has to come out whatever the batch length. Only fan time, and the heat the fan adds, can be saved.
+
+| | Low | Base case | High |
 |---|---|---|---|
-| Electricity saved, kWh a year | 104 | 222 | 435 |
-| Money saved, ₹ a year | 815 | 1,763 | 3,486 |
-| CO2 avoided, t a year | 0.07 | 0.15 | 0.29 |
-| Share of the precooler's yearly electricity | 0.2% | 0.5% | 1.0% |
-| Payback of a ₹50,000 to ₹1,00,000 kit on energy alone, years | 18 | 37 | 83 |
-(20,000 random draws, triangular ranges, fixed seed.)
+| kWh | 86 | 152 | 366 |
+| Rupees | 671 | 1,220 | 2,923 |
+| Tonnes of CO2 | 0.06 | 0.10 | 0.25 |
 
-* Even the optimistic end (435 kWh) is a third of Phase 1's lowest figure (1,350 kWh).
-* If batches run on a fixed timer, the energy saving is zero; the benefit is colder, more even produce.
-* The three inputs that matter most have no data behind them: how often faults occur, how often they get
-  found and fixed, and how much time each costs.
+The base case uses 360 batches a year: 3 a day for 120 days, as in the sample grape packhouse of the World Bank and BEE study (Tables 17 and 18). Low and high are the 10th and 90th percentiles of 20,000 random draws. The base case also assumes that 55% of the blocked zones are found and fixed, and that each fix saves 55 minutes. The saving is about 0.4% of the pre-cooler's power. If batches run on a fixed timer, it is zero and the gain is colder fruit. On power alone a ₹50,000 kit would take decades to pay back.
 
-## 4. Where the value would have to come from
-At full load a 6-tonne precooler handles 3,240 t a year (Phase 1 assumption). At ₹40/kg (Phase 1 assumption),
-cutting produce loss by **0.039%** repays a ₹50,000 kit in one season; 0.1% is worth ₹1.3 lakh a year.
-Nobody has measured whether better airflow checks cut losses at all. This is the claim a pilot must test.
+## A bigger saving: slow the fan once the air is even
+A fan at 80% speed moves 80% of the air but needs only about half the power (0.8 cubed). It is safe to slow down only if no zone is already short of air, and that is what the light checks.
 
-## 5. What may be said
-* "Energy savings alone do not pay for the kit under our assumptions. The business case rests on produce
-  quality and throughput, which a pilot must measure."
-* Not: any rupee, kWh or CO2 saving as a result.
+In our simulation the fan drops to 80% at minute 10, after the light shows PASS. The batch takes 17 minutes longer (15%), and the fan uses 63% of the energy.
 
-## 6. Still to verify
-Fan power and COP of a real 6-tonne precooler; fault frequency in real packhouses; NHB cost norm; produce price.
+| | Value |
+|---|---|
+| Power saved per batch | 8.3 kWh, 9% of the batch |
+| Power saved in 360 batches | 2,992 kWh, ₹23,934 |
+| CO2 avoided | 2.0 t |
+| Drive: Easy Altivar 610, 5.5 kW | ₹46,731 before tax, ₹55,143 with GST (eshop.se.com, 31 December 2026) |
+| Payback on power alone | 2.3 years |
+
+This needs the optional drive. The fan energy is for a 4-hour batch. With slow air, where our simulated batch also takes about 4 hours, the fan share comes out the same (63%). The figure leaves out fitting cost and drive losses, and nobody has measured it on a grape pre-cooler. A blast-freezer trial for the California Energy Commission saved 39% of fan and compressor energy together by slowing fans in steps.
+
+## Fruit
+| Step | Value |
+|---|---|
+| Fruit cooled in a year, 360 batches of 6 tonnes | 2,160 t |
+| Batches with one blocked zone of eight, at 15% | 54 |
+| Fruit in those zones | 40.5 t |
+| Fruit to save to repay a ₹50,000 kit at ₹40 a kg | 1.25 t, about 3% of it, or 6% if only half of the blocked zones get fixed |
+
+The kit pays back in a year if the share of batches with a blocked zone, times the share of that zone's fruit that is lost, reaches 0.46%. That could be 15% of batches losing 3%, or 5% of batches losing 9%.
+
+The 15% and the ₹40 are our assumptions. The price is in the middle of the range in the food ministry's grape study (TransGraph, 2021): ₹25 to ₹35 a kg at peak arrivals and ₹45 to ₹55 otherwise. The same study puts grape damage at 1.8 to 2%, and 6 to 8% at peak arrivals. Our 1.25 t is 0.06% of the fruit cooled in a season. A pilot has to measure how often zones get blocked, how much fruit is lost because of it, and the price.
+
+## One blocked batch
+If the operator waits until the blocked zone is cold, clearing it at minute 10 saves 127 minutes. At 4 kW, plus the power to remove the fan's heat, that is 11.9 kWh, or 12% of a 96.4 kWh batch.
+
+## Cost
+Parts for an 8-zone rail: ₹7,204 at retail prices in October 2026, partly our estimate. The fruit reading uses a hand probe, which is not in this price. Calibration bench: ₹10,000 to ₹13,000. Our ceiling for a fitted 16-zone kit is ₹50,000, which is 2% of the ₹25 lakh National Horticulture Board norm for a 6-tonne pre-cooler.
+
+## Correction to our first submission
+Our first deck said 60 kWh a batch and 1,350 to 4,050 kWh saved a year. 60 kWh cannot even cover the heat in the fruit, and the savings assumed that all 15 kW stops when a batch ends early. The figures above replace them.

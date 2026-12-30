@@ -1,0 +1,5 @@
+# SIMULATED / ILLUSTRATIVE - NOT FIELD-VALIDATED
+fan_speed,slowed_after_min,full_speed_h,slowed_h,extra_minutes,times_longer,fan_energy_share,data_kind
+0.9,10.0,1.9,2.03,8,1.066,0.801,MODEL-GENERATED
+0.8,10.0,1.9,2.18,17,1.146,0.629,MODEL-GENERATED
+0.7,10.0,1.9,2.37,28,1.247,0.485,MODEL-GENERATED

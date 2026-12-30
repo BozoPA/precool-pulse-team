@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Parth Agrawal, Harshit Jain, Gorima Ghosh, Nilesh Sharma (IMI New Delhi)">
+<meta name="description" content="A working simulation of the PreCool Pulse sensor rail: which part of a forced-air precooling load is not getting cold air.">
+<title>PreCool Pulse: simulation dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2233'/%3E%3Cpath d='M5 17h6l3-8 5 14 3-6h5' fill='none' stroke='%233ee6b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/*FONTS*/
+:root{color-scheme:only light;--navy:#0b2233;--navy2:#12324a;--mint:#3ee6b0;--ink:#0f2536;--mute:#5a6b7a;--line:#dde5ec;--bg:#eef3f7;--card:#fff;--blue:#1f77d4;--red:#d3302f;--green:#17a34a;--amber:#e8a317;--orange:#e0641f}
+*{box-sizing:border-box}
+html{background:var(--navy)}
+body{margin:0;font:500 15px/1.45 Mulish,"Segoe UI",sans-serif;color:var(--ink);background:var(--navy);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+header{display:flex;align-items:center;gap:24px;padding:9px 24px;color:#fff}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{color:var(--mint);font-weight:800}
+.logo span{font-weight:500;color:#b9cad8;font-size:16px}
+nav{display:flex;gap:4px;margin-left:auto;background:var(--navy2);padding:5px;border-radius:99px;overflow-x:auto;scrollbar-width:none}
+nav button{border:0;background:none;color:#d5e2ec;padding:8px 16px;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap}
+nav button:hover{color:#fff}
+nav button[aria-selected=true]{background:var(--mint);color:#06281f}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);align-items:start}
+aside{color:#d5e2ec;padding:8px 20px 28px 24px;font-size:14px}
+i{font-style:normal}.guide i,aside h2 i{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--navy);color:var(--mint);font-size:13px;font-weight:800;margin-right:7px}aside h2 i{background:var(--mint);color:#06281f}
+.guide{margin:0 2px 10px;font-size:15px;line-height:1.5}.guide span{font-weight:700;white-space:nowrap;margin-left:12px}
+#about{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:#fff;border-left:3px solid var(--mint);padding-left:10px}
+aside h2{font-size:15px;margin:0 0 10px;color:#fff;font-weight:700}
+.cases{display:grid;gap:7px}
+.cases button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #24485f;background:var(--navy2);color:#fff;border-radius:11px;padding:9px 12px;font-weight:700;line-height:1.25}
+.cases button:hover{border-color:var(--mint)}
+.cases button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#06281f}
+.cases svg{width:20px;height:20px;flex:none}
+aside select{width:100%;margin-top:8px;background:var(--navy2);color:#fff;border:1px solid #24485f;border-radius:11px;padding:9px 10px;font-weight:600}
+aside select.on{background:var(--mint);color:#06281f;border-color:var(--mint);font-weight:700}
+aside select option{background:#fff;color:var(--ink)}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;line-height:1.35;cursor:pointer}
+.tick input{accent-color:var(--mint);width:18px;height:18px;margin:1px 0 0;flex:none}
+aside details{margin-top:18px;border-top:1px solid #24485f;padding-top:12px}
+aside summary,main summary{cursor:pointer;font-weight:700}
+aside summary{color:#fff}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:12px;font-size:13px;line-height:1.3}
+.sl output{color:var(--mint);font-weight:800}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--mint);margin:2px 0}
+.quiet{background:none;border:1px solid #3a6079;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;margin-top:14px}
+main{background:var(--bg);border-top-left-radius:22px;padding:14px 24px 28px;min-height:calc(100vh - 64px);min-width:0}
+.verdict{align-content:center;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;border-radius:14px;padding:13px 18px;background:#fde9ea;border-left:7px solid var(--red)}
+.verdict svg{width:34px;height:34px;grid-row:1/3;align-self:center}
+.verdict h1{margin:0;font-size:22px;line-height:1.2;font-weight:800;color:var(--red)}
+.verdict p{margin:0;font-size:16px;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.15fr) minmax(0,1.2fr);gap:12px;margin-bottom:12px}
+.ans,.light{border-radius:14px;padding:12px 16px;box-shadow:0 1px 3px #0f25361a;background:#fff}
+.row h3{margin:0 0 3px;font-size:13.5px;font-weight:700;color:var(--mute);display:flex;gap:7px;align-items:center}.row h3 svg{width:18px;height:18px;flex:none}
+.row p{margin:3px 0 0;font-size:14.5px;line-height:1.38;text-wrap:pretty}
+.ans strong{font-size:27px;line-height:1.1;font-weight:800}
+.light{background:#c8102e;color:#fff}.light h3{color:#ffffffe0}.light strong{display:inline-block;font-size:27px;line-height:1.1;font-weight:800;margin-right:12px}.light em{font:600 16px/1.2 "Nirmala UI","Noto Sans Devanagari",Mangal,sans-serif;margin-right:8px;display:inline-block;white-space:nowrap}
+.light.pass{background:#0e8a34}.light.low{background:#f2c200;color:#2b2200}.light.low h3{color:#2b2200}
+#truth{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-content:start;align-items:center}#truth h3{grid-column:1/-1}.row{grid-auto-rows:minmax(124px,auto)}.ans small{font-size:13px;font-weight:600;color:var(--mute)}
+.chip{font-size:13px;font-weight:700;color:#ffe2a0;border:1px solid #7a6330;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.side{font-size:13px;color:#9fb4c4;border-top:1px solid #24485f;margin:18px 0 0;padding-top:12px}
+.act.small{margin:0;padding:9px 14px;font-size:14px;white-space:nowrap;flex:none}
+.part-t{color:#8a5a00;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpi,.card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px #0f25361a}
+.kpi{padding:9px 14px;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:start}
+.kpi svg{width:22px;height:22px;margin-top:1px}
+.kpi span{font-size:13px;color:var(--mute);font-weight:600;line-height:1.3}
+.kpi strong{grid-column:2;font-size:24px;line-height:1.15;font-weight:800}
+.kpi small{grid-column:2;color:var(--mute);font-size:12.5px;font-weight:600}
+.card{padding:14px 18px 16px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 2px;font-weight:800}
+.card>p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.map{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px}
+canvas{display:block;width:100%;height:352px}
+#reads svg{display:block;width:100%;height:352px}
+.head{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap}.card .head+p{margin:2px 0 4px;color:var(--mute);font-size:14px}
+.time{display:flex;align-items:center;gap:12px;flex:1;min-width:300px}
+.time button{border:0;background:var(--navy);color:#fff;border-radius:99px;width:32px;height:32px;flex:none;display:grid;place-items:center}
+.time button svg{width:14px;height:14px}
+.time input{flex:1;accent-color:var(--navy);min-width:0}
+.time output{font-weight:800;min-width:262px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:700;color:var(--mute);font-size:13px;vertical-align:bottom}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.bad td{background:#fdf0f0}
+.scroll{overflow-x:auto}
+td input[type=number]{width:84px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;text-align:right}
+td input[type=checkbox]{width:18px;height:18px;accent-color:var(--navy)}
+.bad-t{color:var(--red);font-weight:700}.good-t{color:#0d7a35;font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chart svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);font-weight:600;margin:4px 0 6px}
+.key i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.key i.box{height:12px;border:0}
+.big{font-size:40px;font-weight:800;line-height:1}
+.act{display:inline-block;border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;margin:6px 8px 0 0}
+ul.plain{margin:10px 0 0;padding-left:20px}ul.plain li{margin:5px 0}
+footer{color:var(--mute);font-size:13px;margin-top:4px}footer a{color:#0b63b8}
+[hidden]{display:none!important}
+@media(max-width:1450px){.guide{font-size:13.5px}.guide span{margin-left:7px}}
+@media(max-width:1180px){header{flex-wrap:wrap;gap:10px 20px}nav{margin-left:0}}
+@media(max-width:1020px){.map,.row{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.shell{grid-template-columns:1fr}.cases{grid-template-columns:1fr 1fr}main{border-radius:22px 22px 0 0;padding:14px 14px 28px}header{padding:12px 16px}nav{max-width:100%}.logo span{display:none}.kpis{grid-template-columns:1fr 1fr}aside{display:contents}.pick{padding:4px 16px 16px;color:#d5e2ec;font-size:14px}main{order:2}.tune{order:3;padding:0 16px 28px;color:#d5e2ec;font-size:14px}.guide{font-size:15px}.guide span{display:block;margin:4px 0 0}.guide span:first-of-type{display:none}#truth{grid-template-columns:minmax(0,1fr)}#truth .act{margin-top:10px;justify-self:start}.row{grid-auto-rows:auto}.time{flex-wrap:wrap}.time output{flex-basis:100%}.chip{font-size:12px}.three{grid-template-columns:1fr}.card{padding:12px}.time output{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="#3ee6b0" stroke-width="2.5"/><path d="M8 19h5l3-8 5 14 3-6h4" fill="none" stroke="#3ee6b0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div>PreCool <b>Pulse</b> <span>Simulation dashboard</span></div></div><span class="chip">Simulated values, not field-validated</span>
+  <nav role="tablist" aria-label="Views" id="tabs"></nav>
+</header>
+<div class="shell">
+  <aside>
+    <div class="pick"><h2><i>1</i>Pick a problem</h2>
+    <div class="cases" id="cases"></div>
+    <select id="more" aria-label="Eight more cases"></select>
+    <p id="about"></p>
+    <label class="tick"><input type="checkbox" id="fruit"><span>The operator also measures one fruit in each zone while loading</span></label></div>
+    <div class="tune"><label class="tick"><input type="checkbox" id="errors"><span>Add random sensor errors</span></label>
+    <details><summary>Change any input</summary><div id="sliders"></div><button class="quiet" id="reset">Back to the case</button></details>
+    <p class="side">The sensor rail is our proposal. It has not been built, and nothing on this page was measured by the team.</p></div>
+  </aside>
+  <main>
+    <div id="error" class="verdict" hidden></div>
+    <div id="live">
+      <p class="guide">Cold air is pulled through eight zones of fruit. Today, nobody sees a blocked one. <span><i>1</i>Pick a problem</span> <span><i>2</i>See if the light finds it</span> <span><i>3</i>Clear it and compare</span></p>
+      <div class="row" id="verdictRow"><section class="ans" id="today"></section><section class="light" id="light" aria-live="polite"></section><section class="ans" id="truth"></section></div>
+      <section data-tab="map">
+        <div class="card">
+          <div class="head"><h2>Where the cold air goes, and what the eight sensors read</h2>
+          <div class="time"><button id="play" aria-label="Play"></button><input type="range" id="at" min="0" step="1" aria-label="Time since the fan started"><output id="atText"></output></div></div>
+          <p>Blue dots: cold air. Orange dots: air that has picked up heat. The boxes turn from orange to blue as the fruit cools.</p>
+          <div class="map"><canvas id="air" role="img" aria-label="Side view of the load. Cold air passes through eight zones of cartons to the sensor rail and the fan."></canvas><div id="reads"></div></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="card"><details><summary>All readings, zone by zone</summary><div class="scroll" id="zoneTable" style="margin-top:10px"></div></details></div>
+        <div class="card"><details id="editBox"><summary>Change one zone: start temperature, blocked vents, gaps, sensors</summary><div class="scroll" id="zoneEdit" style="margin-top:10px"></div></details></div>
+      </section>
+      <section data-tab="time" hidden>
+        <div class="card"><h2>Fruit temperature in each zone</h2><p id="timeSay"></p><div class="chart" id="cool"></div></div>
+        <div class="card"><h2>What the return-air sensors read in the first ten minutes</h2><p>The rule uses the average between minute 1 and minute 5 (grey band).</p><div class="chart" id="open"></div></div>
+      </section>
+      <section data-tab="fails" hidden>
+        <div class="card"><h2>Where the signal can be fooled</h2><p>These eight cases run through the same code as the main page. The fruit reading fixes some of them, not all.</p><div class="scroll" id="fails"></div>
+          <ul class="plain"><li>A tarp gap takes air from every zone equally. Only the pair of readings, fast air with little heat, points to the gap. A small gap gives a loud alarm for almost no harm.</li><li>When return air mixes, a healthy neighbour can look faulty. A sensor outside the jet sees nothing.</li><li>Warmer fruit can hide a zone where air skips the fruit, and cooler fruit can look like a fault. One fruit temperature per zone fixes both.</li><li>A speed sensor that reads low looks like blocked vents. A weak fan shows up only against a stored healthy batch.</li></ul></div>
+      </section>
+      <section data-tab="repeat" hidden>
+        <div class="card"><h2>Same load, 100 runs with new random sensor errors</h2><p>Only the sensor noise and the fruit-reading error change. A zone flagged in some runs and not in others depends on sensor luck.</p><p><span class="big" id="runs"></span> of 100 runs raise at least one zone alarm</p><div class="chart" id="repeat"></div></div>
+      </section>
+      <section data-tab="proof" hidden>
+        <div class="card"><h2>How far the evidence goes</h2><div class="scroll"><table><tr><th>Question</th><th>Status</th></tr><tr><td>Does the code agree with itself?</td><td>Done, with automated tests</td></tr><tr><td>Does the model conserve air and heat?</td><td>Done, with balance checks and one exact solution</td></tr><tr><td>Does it match a published experiment?</td><td>Partly: how fruit cools, against one published dataset (below)</td></tr><tr><td>Does the sensor rail find real faults?</td><td class="bad-t">Not yet. This needs a physical rig</td></tr></table></div></div>
+        <div class="card"><h2>Our cooling model against measured oranges</h2><p>Valencia oranges in a laboratory tunnel at three air speeds. Nothing in the model was fitted to this data.</p><div class="key"><span><i style="border-color:#1f77d4"></i>Measured, two probes</span><span><i style="border-color:#e0641f"></i>Our model, average</span><span><i class="box" style="background:#e0641f33"></i>Our model, first to last fruit</span></div><div class="three" id="bench"></div><p style="margin-top:10px">Measured data: Sadie, Berry, Coetzee, Owen and Kleyn (2025), Zenodo, doi:10.5281/zenodo.15726691, CC BY 4.0. This checks how fruit cools. It does not test the airflow, the sensors or the rule.</p></div>
+        <div class="card"><h2>Download this run</h2><p>The readings and every input, so that anyone can repeat it.</p><button class="act" id="csv">Readings (CSV)</button><button class="act" id="json">Result and inputs (JSON)</button></div>
+      </section>
+    </div>
+    <footer>Team: Parth Agrawal, Harshit Jain, Gorima Ghosh and Nilesh Sharma, IMI New Delhi. Yuva Yodha Energy Tech Hackathon 2026. Code: <a href="https://github.com/BozoPA/precool-pulse-team">github.com/BozoPA/precool-pulse-team</a></footer>
+  </main>
+</div>
+<script>/*MODEL*/</script>
+<script>const MEASURED = /*DATA*/;</script>
+<script>/*APP*/</script>
+</body>
+</html>

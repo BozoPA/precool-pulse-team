@@ -1,0 +1,15 @@
+# SIMULATED / ILLUSTRATIVE - NOT FIELD-VALIDATED
+situation,description,zones_really_slow,light_with_air_readings,marked,light_with_fruit_reading,marked_with_fruit_reading
+normal,No fault.,none,PASS,right,PASS,right
+bypass_gap,"Large open gap (0.10 m2, e.g. 10 cm x 1 m of loose tarp) discharging at zone 1.",all,zone 1,right,zone 1,right
+bypass_gap_small,Small gap (0.01 m2) at zone 1.,none,zone 1,partly,zone 1,partly
+blockage,Zone 5 vents restricted (9x flow resistance).,5,zone 5,right,zone 5,right
+package_bypass,Zone 3: half the carton air passes around the produce.,3,zone 3,right,zone 3,right
+weak_fan,Fan delivers half its normal pressure; every zone equally starved.,all,BATCH LOW,right,BATCH LOW,right
+mixed_return,"Large gap at zone 1, but return air mixes strongly between neighbouring zones.",all,zone 1 zone 2,partly,zone 1 zone 2,partly
+jet_missed,"Large gap at zone 1, but the zone-1 sensors sit outside the bypass jet.",all,BATCH LOW,partly,BATCH LOW,partly
+warm_twin,"Zone 4 has 40% carton bypass AND warmer produce, chosen so its readings match a healthy zone.",4,PASS,wrong,zone 4,right
+cool_pallet,No fault; zone 6 produce simply starts cooler (20 C instead of 27 C).,none,zone 6,wrong,PASS,right
+sensor_gain_drift,No fault; zone 7 speed sensor reads 40% low.,none,zone 7,wrong,zone 7,wrong
+sensor_dead,No fault; zone 7 sensors return nothing.,none,zone 7 SENSOR FAULT,right,zone 7 SENSOR FAULT,right
+evaporation,No fault; produce also loses heat by evaporation (illustrative transpiration coefficient).,none,PASS,right,PASS,right

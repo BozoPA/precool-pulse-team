@@ -7,7 +7,7 @@ cop,2.0,2.5,3.5
 fan_kw,2.0,4.0,7.5
 batch_h,3.0,4.0,6.0
 other_heat_share,0.1,0.2,0.3
-batches_per_year,360.0,540.0,540.0
+batches_per_year,300.0,360.0,540.0
 tariff_rs_per_kwh,6.0,8.0,10.0
 fault_share_of_batches,0.05,0.15,0.3
 found_and_fixed_share,0.3,0.55,0.8

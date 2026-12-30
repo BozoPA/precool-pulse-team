@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1118" width="1600" height="1118" font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
 <defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0b0b0b"/></marker><marker id="air" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2a78d6"/></marker><marker id="warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker></defs>
-<rect width="1600" height="1000" fill="#ffffff"/>
-<text x="30" y="44" font-size="26" fill="#12305a" font-weight="bold" text-anchor="start">PreCool Pulse: is the cold air actually cooling the produce?  Solution architecture, Phase 2</text>
+<rect width="1600" height="1118" fill="#ffffff"/>
+<text x="30" y="44" font-size="26" fill="#12305a" font-weight="bold" text-anchor="start">PreCool Pulse: solution architecture</text>
 <text x="30" y="72" font-size="15" fill="#44484f" font-weight="normal" text-anchor="start">Solid teal boxes: software that exists and is tested.   Grey dashed boxes: proposed hardware, NOT PHYSICALLY BUILT.   No value in this project was measured by the team.</text>
 <rect x="30" y="92" width="530" height="738" rx="12" fill="none" stroke="#6b7280" stroke-width="3" stroke-dasharray="12 8"/>
 <text x="48" y="122" font-size="19" fill="#0b0b0b" font-weight="bold" text-anchor="start">PROPOSED HARDWARE: NOT PHYSICALLY BUILT</text>
@@ -20,8 +20,8 @@
 <line x1="165" y1="350" x2="330" y2="350" stroke="#d6b36a" stroke-width="1"/>
 <text x="247" y="272" font-size="14.5" fill="#0b0b0b" font-weight="bold" text-anchor="middle">Produce in</text>
 <text x="247" y="290" font-size="14.5" fill="#0b0b0b" font-weight="bold" text-anchor="middle">vented cartons</text>
-<text x="247" y="312" font-size="13.5" fill="#44484f" font-weight="normal" text-anchor="middle">zone 1 at the top,</text>
-<text x="247" y="329" font-size="13.5" fill="#44484f" font-weight="normal" text-anchor="middle">zone 8 at the base</text>
+<text x="247" y="312" font-size="13.5" fill="#44484f" font-weight="normal" text-anchor="middle">zones 1 to 8,</text>
+<text x="247" y="329" font-size="13.5" fill="#44484f" font-weight="normal" text-anchor="middle">drawn in a line</text>
 <rect x="343" y="198" width="18" height="18" fill="#f9fafb" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3"/>
 <rect x="343" y="220" width="18" height="18" fill="#f9fafb" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3"/>
 <rect x="343" y="242" width="18" height="18" fill="#f9fafb" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3"/>
@@ -52,18 +52,18 @@
 <text x="60" y="613" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">zone. Added in Phase 2</text>
 <text x="60" y="632" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">(design change).</text>
 <rect x="302" y="546" width="240" height="98" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
-<text x="314" y="571" font-size="17" fill="#0b0b0b" font-weight="bold" text-anchor="start">Edge controller</text>
+<text x="314" y="571" font-size="17" fill="#0b0b0b" font-weight="bold" text-anchor="start">ESP32 controller</text>
 <text x="314" y="594" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">Reads the sensors about once</text>
 <text x="314" y="613" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">a second and would run the</text>
 <text x="314" y="632" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">detect logic.</text>
 <rect x="48" y="656" width="494" height="76" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
 <text x="60" y="681" font-size="17" fill="#0b0b0b" font-weight="bold" text-anchor="start">Operator display and batch log</text>
 <text x="60" y="704" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">PASS / CHECK ZONE / BATCH LOW. Advisory only: it never</text>
-<text x="60" y="723" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">switches the cooling equipment.</text>
+<text x="60" y="723" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">switches the equipment, unless the optional drive is added.</text>
 <text x="48" y="758" font-size="15" fill="#92400e" font-weight="bold" text-anchor="start">Open hardware risks</text>
 <text x="48" y="778" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">Speed sensors must tell zones apart to about 0.02 m/s at air</text>
-<text x="48" y="796" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">speeds of 0.14 to 0.27 m/s (published commercial values). Sensor</text>
-<text x="48" y="814" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">position and return-air mixing are untested.</text>
+<text x="48" y="796" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">speeds of 0.14 to 0.27 m/s (commercial values). If they cannot,</text>
+<text x="48" y="814" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">one sensor visits all eight zones. Position and mixing are untested.</text>
 <rect x="590" y="92" width="980" height="738" rx="12" fill="none" stroke="#0f766e" stroke-width="3"/>
 <text x="608" y="122" font-size="19" fill="#12305a" font-weight="bold" text-anchor="start">BUILT AND TESTED SOFTWARE: a physics simulation (Python, runs offline on a laptop)</text>
 <path d="M 560 152 L 1325 152 L 1325 236" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#grey)"/>
@@ -108,7 +108,7 @@
 <text x="1262" y="350" font-size="14" fill="#44484f" font-weight="normal" text-anchor="start">labels</text>
 <rect x="1340" y="392" width="212" height="124" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
 <text x="1352" y="417" font-size="17" fill="#12305a" font-weight="bold" text-anchor="start">Outputs</text>
-<text x="1352" y="440" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">Dashboard (app.py),</text>
+<text x="1352" y="440" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">Dashboard (live page),</text>
 <text x="1352" y="459" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">command line, CSV and</text>
 <text x="1352" y="478" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">JSON export with every</text>
 <text x="1352" y="497" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">input.</text>
@@ -132,7 +132,7 @@
 <text x="612" y="456" font-size="14" fill="#44484f" font-weight="normal" text-anchor="start">produce-cooling part of</text>
 <text x="612" y="474" font-size="14" fill="#44484f" font-weight="normal" text-anchor="start">physics.py.</text>
 <rect x="1168" y="572" width="384" height="132" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
-<text x="1180" y="597" font-size="17" fill="#12305a" font-weight="bold" text-anchor="start">90+ automated tests (pytest)</text>
+<text x="1180" y="597" font-size="17" fill="#12305a" font-weight="bold" text-anchor="start">185 automatic tests (pytest)</text>
 <text x="1180" y="620" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">Mass and energy balance, an exact-solution</text>
 <text x="1180" y="639" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">check, 13 scenarios including the failure</text>
 <text x="1180" y="658" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">cases, bad input, and the dashboard.</text>
@@ -140,21 +140,35 @@
 <text x="608" y="763" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">Shows, in simulation: when the proposed signal reveals a fault and when it is fooled (tarp gaps, mixed return air, missed jets,</text>
 <text x="608" y="781" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">warm or cool pallets, sensor drift, a weak fan). Does not show: any detection rate or energy saving in a real precooler. The</text>
 <text x="608" y="799" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">simulated readings are not live data.</text>
-<rect x="30" y="850" width="1540" height="120" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
-<text x="48" y="880" font-size="16" fill="#12305a" font-weight="bold" text-anchor="start">Key</text>
-<rect x="48" y="896" width="46" height="26" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
-<text x="104" y="915" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">built and tested software</text>
-<rect x="300" y="896" width="46" height="26" rx="5" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
-<text x="356" y="915" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">proposed hardware, not built</text>
-<rect x="580" y="896" width="46" height="26" rx="5" fill="#eff6ff" stroke="#0f766e" stroke-width="2.5"/>
-<text x="636" y="915" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">third-party published measured data</text>
-<path d="M 900 909 L 950 909" fill="none" stroke="#0b0b0b" stroke-width="2.5" marker-end="url(#ink)"/>
-<text x="960" y="915" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">data flow in the software</text>
-<path d="M 1160 909 L 1210 909" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#grey)"/>
-<text x="1220" y="915" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">planned or checking link</text>
-<path d="M 48 948 L 98 948" fill="none" stroke="#2a78d6" stroke-width="4" marker-end="url(#air)"/>
-<text x="108" y="954" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">cold air</text>
-<path d="M 190 948 L 240 948" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#warm)"/>
-<text x="250" y="954" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">air warmed by the produce</text>
-<text x="480" y="954" font-size="14.5" fill="#44484f" font-weight="normal" text-anchor="start">UCI = air speed × (return air temperature − supply air temperature). It is a relative index, not an energy meter.</text>
+<rect x="30" y="850" width="1540" height="104" rx="12" fill="none" stroke="#6b7280" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="48" y="878" font-size="17" fill="#0b0b0b" font-weight="bold" text-anchor="start">OPTIONAL SCHNEIDER ELECTRIC LAYER: NOT BUILT</text>
+<rect x="48" y="890" width="362" height="52" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="60" y="911" font-size="15.5" fill="#0b0b0b" font-weight="bold" text-anchor="start">Modicon Easy M200</text>
+<text x="60" y="931" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">Reads the alert from the ESP32 over Modbus RTU</text>
+<rect x="430" y="890" width="362" height="52" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="442" y="911" font-size="15.5" fill="#0b0b0b" font-weight="bold" text-anchor="start">Easy Altivar 610</text>
+<text x="442" y="931" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">Slows the fan to 80% after PASS</text>
+<rect x="810" y="890" width="362" height="52" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="822" y="911" font-size="15.5" fill="#0b0b0b" font-weight="bold" text-anchor="start">PowerTag</text>
+<text x="822" y="931" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">Counts the kWh of each batch</text>
+<rect x="1190" y="890" width="362" height="52" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1202" y="911" font-size="15.5" fill="#0b0b0b" font-weight="bold" text-anchor="start">EcoStruxure</text>
+<text x="1202" y="931" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">Many pre-coolers on one screen</text>
+<rect x="30" y="968" width="1540" height="120" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="48" y="998" font-size="16" fill="#12305a" font-weight="bold" text-anchor="start">Key</text>
+<rect x="48" y="1014" width="46" height="26" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+<text x="104" y="1033" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">built and tested software</text>
+<rect x="300" y="1014" width="46" height="26" rx="5" fill="#f9fafb" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="356" y="1033" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">proposed hardware, not built</text>
+<rect x="580" y="1014" width="46" height="26" rx="5" fill="#eff6ff" stroke="#0f766e" stroke-width="2.5"/>
+<text x="636" y="1033" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">third-party published measured data</text>
+<path d="M 900 1027 L 950 1027" fill="none" stroke="#0b0b0b" stroke-width="2.5" marker-end="url(#ink)"/>
+<text x="960" y="1033" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">data flow in the software</text>
+<path d="M 1160 1027 L 1210 1027" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#grey)"/>
+<text x="1220" y="1033" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">planned or checking link</text>
+<path d="M 48 1066 L 98 1066" fill="none" stroke="#2a78d6" stroke-width="4" marker-end="url(#air)"/>
+<text x="108" y="1072" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">cold air</text>
+<path d="M 190 1066 L 240 1066" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#warm)"/>
+<text x="250" y="1072" font-size="14.5" fill="#0b0b0b" font-weight="normal" text-anchor="start">air warmed by the produce</text>
+<text x="480" y="1072" font-size="14.5" fill="#44484f" font-weight="normal" text-anchor="start">UCI = air speed × (return air temperature − supply air temperature). It is a relative index, not an energy meter.</text>
 </svg>

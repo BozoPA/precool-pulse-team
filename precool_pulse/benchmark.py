@@ -88,3 +88,21 @@ def sensitivity():
                 row[f"half_time_error_at_{speed:.2f}_m_s"] = round(float(model / meas - 1), 3)
             rows.append(row)
     return rows
+
+
+def slowdown_when_air_drops(full=0.41, reduced=0.14):
+    """What the PUBLISHED lab data says about losing two thirds of the air, for comparison with a blocked zone.
+
+    Half-cooling times (average of two probes) follow time ~ speed ** -b. b is fitted once over all three
+    speeds and once piece by piece. 0.41 and 0.14 m/s are a healthy and a blocked zone in our simulation."""
+    hours, measured = load_measured()
+    times = []
+    for speed in SPEEDS:
+        m = measured[speed]
+        t_start, t_air = float(m[0].mean()), float(m[-12:].mean())
+        times.append(np.mean([time_to_fraction(hours, m[:, k], t_start, t_air, 0.5) for k in (0, 1)]))
+    x, y = np.log(SPEEDS), np.log(times)
+    overall = float(np.exp(np.polyfit(x, y, 1)[0] * (np.log(reduced) - np.log(full))))
+    b_low, b_high = np.diff(y) / np.diff(x)
+    piecewise = float(np.exp(b_low * (np.log(reduced) - np.log(0.20)) + b_high * (np.log(0.20) - np.log(full))))
+    return {"piecewise": piecewise, "one_curve": overall}

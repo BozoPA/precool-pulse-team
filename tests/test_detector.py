@@ -195,3 +195,20 @@ def test_stored_baseline_fails_when_the_whole_batch_starts_cooler_unless_pulp_is
     assert evaluate(cool, SensorConfig())["diag"]["status"] == "BATCH LOW"          # false alarm, Phase 1 design
     assert evaluate(cool, SensorConfig())["truly_slow"] == []
     assert evaluate(cool, SensorConfig(), use_pulp=True)["diag"]["status"] == "PASS"
+
+
+def test_one_moved_speed_sensor_removes_most_false_alarms():
+    from precool_pulse.study import one_sensor_study
+    row = one_sensor_study(runs=60, biases=(0.11,))[0]
+    assert row["eight_sensors_false_alarm_rate"] > 0.8
+    assert row["one_moved_sensor_false_alarm_rate"] < 0.1
+    assert row["one_moved_sensor_only_the_blocked_zone_rate"] > 0.9
+
+
+def test_the_thirteen_situations_and_how_they_are_marked():
+    from collections import Counter
+    from precool_pulse.study import situation_table
+    rows = situation_table()
+    assert len(rows) == 13
+    assert Counter(r["marked"] for r in rows) == {"right": 7, "partly": 3, "wrong": 3}
+    assert Counter(r["marked_with_fruit_reading"] for r in rows) == {"right": 9, "partly": 3, "wrong": 1}

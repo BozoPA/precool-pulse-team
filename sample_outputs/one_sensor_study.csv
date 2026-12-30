@@ -1,0 +1,7 @@
+# SIMULATED / ILLUSTRATIVE - NOT FIELD-VALIDATED
+v_bias_sigma_m_s,runs,eight_sensors_false_alarm_rate,eight_sensors_only_the_blocked_zone_rate,one_moved_sensor_false_alarm_rate,one_moved_sensor_only_the_blocked_zone_rate
+0.0,200,0.0,1.0,0.0,1.0
+0.02,200,0.0,1.0,0.0,1.0
+0.05,200,0.32,0.795,0.01,1.0
+0.11,200,0.895,0.225,0.03,0.975
+0.24,200,0.99,0.01,0.115,0.875
